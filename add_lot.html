@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Parking Lot</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(to right, #6a11cb, #2575fc); /* Violet-Blue Mix */
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            height: 100vh;
+        }
+        .card {
+            max-width: 500px;
+            border-radius: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        h3 {
+            color: #fff;
+        }
+        .form-control {
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        .btn-success {
+            padding: 10px;
+            font-weight: bold;
+            border-radius: 10px;
+            background: linear-gradient(to right, #8e2de2, #4a00e0);
+            border: none;
+        }
+        .btn-success:hover {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+        }
+        .alert {
+            margin-top: 15px;
+        }
+        a.btn-link {
+            color: #fff;
+            font-weight: bold;
+        }
+        a.btn-link:hover {
+            color: #dcdcdc;
+        }
+    </style>
+</head>
+<body class="d-flex justify-content-center align-items-center">
+    <div class="card shadow p-4 w-100" style="padding: 10px; margin-left: 330px;">
+        <h3 class="mb-4 text-center" style="text-align: center;">Add New Parking Lot</h3>
+
+        <!-- {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }} text-center">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %} -->
+        <body>
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container mt-3">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+
+       <form method="POST">
+  <dl style="text-align: center;">
+    <dt><label for="lotname">Lot Name</label></dt>
+    <dd><input type="text" name="lotname" class="form-control" placeholder="Lot Name" required style="padding: 5px;"></dd> 
+
+    <dt><label for="lotaddress">Lot Address</label></dt>
+    <dd><input type="text" name="lotaddress" class="form-control" placeholder="Lot Address" required style="padding: 5px;"></dd>
+
+    <dt><label for="pincode">Pincode</label></dt>
+    <dd><input type="text" name="pincode" class="form-control" placeholder="Pincode" required style="padding: 5px;"></dd>
+
+    <dt><label for="price_per_hour">Price Per Hour</label></dt>
+    <dd><input type="number" name="price_per_hour" class="form-control" placeholder="Price per Hour" value="20" required style="padding: 5px;"></dd>
+
+    <dt><label for="max_spots">Max Spots</label></dt>
+    <dd><input type="number" name="max_spots" class="form-control" placeholder="Max Spots" value="10" required style="padding: 5px;"></dd>
+
+    <dd>
+      <button type="submit" class="btn btn-success w-100 mt-2" style="background-color: greenyellow; color: #fff;">
+        Add Lot
+      </button>
+    </dd>
+  </dl>
+</form>
+
+        <a href="{{ url_for('admin_dashboard', username='Gayathri') }}" class="btn btn-link mt-3 w-100 text-decoration-none">⬅ Back to Parking Lots</a>
+    </div>
+</body>
+</html>

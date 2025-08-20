@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Users</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(120deg, #8e2de2 0%, #4a00e0 100%);
+            min-height: 100vh;
+            padding: 40px 0;
+            color: #333;
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, 'Liberation Sans', sans-serif;
+        }
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+        .card {
+            background: #fff;
+            color: #333;
+            border-radius: 18px;
+            margin-top: 40px;
+            padding: 34px 34px 28px 34px;
+            box-shadow: 0 8px 36px rgba(76, 0, 224, 0.21);
+        }
+        h2 {
+            color: #6a11cb;
+            font-weight: 700;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+        /* Table styling */
+        .table {
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 0;
+        }
+        .table thead {
+            background-color: #6a11cb;
+            color: #fff;
+            font-size: 1.08rem;
+            letter-spacing: 0.3px;
+        }
+        .table th, .table td {
+            vertical-align: middle !important;
+            border-color: #ddddff;
+        }
+        .table tbody tr:hover {
+            background-color: #ede4fa;
+            color: #003;
+            transition: background 0.2s;
+        }
+        /* Button styling */
+        .btn-custom {
+            background-color: #6a11cb;
+            color: white;
+            border-radius: 40px;
+            padding: 12px 33px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            box-shadow: 0 2px 10px rgba(106,17,203,0.10);
+            border: none;
+            font-size: 1.09rem;
+            margin: 12px 5px;
+        }
+        .btn-custom:hover, .btn-custom:focus {
+            background-color: #4a00e0;
+            color: #fff;
+            text-decoration: none;
+        }
+        @media (max-width: 700px) {
+            .card { padding: 16px 4px; }
+            .table th, .table td { font-size: 90%; }
+        }
+        .table th, .table td {
+    vertical-align: middle !important;
+    border-color: #ddddff;
+    text-align: center;
+    /* Evenly space columns */
+    width: 16.6%;
+    white-space: nowrap;
+}
+.table thead th {
+    /* Optional: Make header cells bold for clarity */
+    font-weight: bold;
+}
+
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <h2 class="text-center">Registered Users</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered text-center align-middle">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Address</th>
+                        <th>Mobile</th>
+                        <th>Is Admin</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td>{{ user.id }}</td>
+                            <td>{{ user.username }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>{{ user.address }}</td>
+                            <td>{{ user.mobile }}</td>
+                            <td>{{ 'Yes' if user.is_admin else 'No' }}</td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6">No users found.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <div class="text-center" style="margin-top: 38px;">
+    <a href="{{ url_for('admin_dashboard', username='Gayathri') }}" class="btn btn-custom" style="text-decoration: none;">
+        Back to Dashboard
+    </a>
+</div>
+
+    </div>
+</div>
+<body>
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container mt-3">
+          {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+              {{ message }}
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+</body>
+</html>

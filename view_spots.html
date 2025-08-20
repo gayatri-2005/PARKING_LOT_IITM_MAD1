@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Spots - {{ lot.lotname }}</title>
+    <link rel="stylesheet" href="/static/bootstrap.min.css">
+    <style>
+        body {
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 40px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        .btn-secondary {
+            background-color: #444;
+            border: none;
+        }
+        .table {
+            margin: 20px auto;
+            width: 70%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        th, td {
+            text-align: center;
+            padding: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+        }
+        th {
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+        }
+        td {
+            color: #fff;
+        }
+        .badge {
+            font-size: 1rem;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+        .bg-success {
+            background-color: #28a745 !important;
+        }
+        .bg-danger {
+            background-color: #dc3545 !important;
+        }
+        a{
+           text-decoration: none;
+            color: white;
+            padding: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Parking Spots in {{ lot.lotname }}</h2>
+    <a href="{{ url_for('admin_dashboard', username='Gayathri') }}" class="btn btn-secondary mb-3">⬅ Back to Dashboard</a>
+
+    <table class="table">
+        <thead>
+    <tr>
+        <th>Spot ID</th>
+        <th>Spot Name</th>
+        <th>Status</th>
+        <th>Occupied By</th>
+    </tr>
+</thead>
+<tbody>
+    {% for item in spot_data %}
+    <tr>
+        <td>{{ item.spot.s_id }}</td>
+        <td>{{ item.spot.spotname }}</td>
+        <td>
+            {% if item.spot.status == 'A' %}
+                <span class="badge bg-success">Available</span>
+            {% else %}
+                <span class="badge bg-danger">Occupied</span>
+            {% endif %}
+        </td>
+        <td>
+            {% if item.user %}
+                {{ item.user }}
+            {% else %}
+                -
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4" class="text-center">No spots found.</td></tr>
+    {% endfor %}
+</tbody>
+
+    </table>
+</body>
+</html>
